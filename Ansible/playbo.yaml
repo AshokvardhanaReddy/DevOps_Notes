@@ -1,0 +1,22 @@
+---
+- name: Play Name
+  hosts: [localhost, all, string]
+  become:
+  become_user:
+  become_method:
+  remote_user: 
+  strategy: 
+  vars_files:
+   
+  vars:
+    environment: production # Example
+  tasks:
+    - name: Task name
+      become:
+      become_user:
+      become_method:
+      remote_user:
+      vars:
+      register: 
+      ignore_errors: [false, true]
+      when:

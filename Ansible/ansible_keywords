@@ -1,0 +1,204 @@
+# Play-level keywords
+any_errors_fatal
+
+become_exe
+become_flags
+
+check_mode
+collections
+connection
+debugger
+diff
+environment
+fact_path
+force_handlers
+gather_facts
+gather_subset
+gather_timeout
+handlers
+
+ignore_errors
+ignore_unreachable
+max_fail_percentage
+module_defaults
+
+no_log
+order
+port
+post_tasks
+pre_tasks
+
+roles
+run_once
+serial
+
+tags
+
+throttle
+timeout
+validate_argspec
+
+
+vars_prompt
+
+# Role-Level keywords
+any_errors_fatal
+become
+become_exe
+become_flags
+become_method
+become_user
+check_mode
+collections
+connection
+debugger
+delegate_facts
+delegate_to
+diff
+environment
+ignore_errors
+ignore_unreachable
+module_defaults
+name
+no_log
+port
+remote_user
+run_once
+tags
+throttle
+timeout
+vars
+when
+
+# Block-level keywords
+always
+any_errors_fatal
+become
+become_exe
+become_flags
+become_method
+become_user
+block
+check_mode
+collections
+connection
+debugger
+delegate_facts
+delegate_to
+diff
+environment
+ignore_errors
+ignore_unreachable
+module_defaults
+name
+no_log
+notify
+port
+remote_user
+rescue
+run_once
+tags
+throttle
+timeout
+vars
+when
+
+# Task-level keywords
+action
+any_errors_fatal
+args
+async
+
+become_exe
+become_flags
+
+
+changed_when
+check_mode
+collections
+connection
+debugger
+delay
+delegate_facts
+delegate_to
+diff
+environment
+failed_when
+
+ignore_unreachable
+local_action
+loop
+loop_control
+module_defaults
+
+no_log
+notify
+poll
+port
+
+
+retries
+run_once
+tags
+throttle
+timeout
+until
+
+
+with_<lookup_plugin>
+
+
+# Level 1 – Fundamentals
+1. ping
+2. debug
+3. command
+4. shell
+5. copy
+6. file
+7. template
+8. fetch
+9. stat
+10. lineinfile
+11. blockinfile
+12. replace
+
+# Level 2 – Linux Administration
+13. user
+14. group
+15. dnf
+16. package
+17. service
+18. systemd_service
+19. cron
+20. reboot
+
+# Level 3 – Security Hardening
+21. firewalld
+22. selinux
+23. acl
+24. authorized_key
+25. known_hosts
+26. sysctl
+27. assert
+28. no_log
+
+# Level 4 – Secrets Management
+29. Ansible Vault
+30. password lookup
+
+# Level 5 – Auditing & Compliance
+31. setup
+32. find
+33. package_facts
+34. service_facts
+35. wait_for
+36. wait_for_connection
+37. uri
+
+# Level 6 – Docker & Kubernetes
+38. docker_container
+39. docker_image
+40. docker_compose_v2
+41. k8s
+42. k8s_info
+43. helm

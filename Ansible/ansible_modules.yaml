@@ -1,0 +1,526 @@
+
+# Ping Module
+ansible.builtin.ping:
+    data: "pong"                  # String; Default: pong; Custom value returned by the module; crash triggers an exception
+
+# Debug Module
+ansible.builtin.debug:
+  msg: "Hello world!"           # String / List; Default: "Hello world!"
+  var: inventory_hostname       # String; Variable name to display (mutually exclusive with msg)
+  verbosity: 0                  # Integer; Default: 0; 0=Always, 1=-v, 2=-vv, 3=-vvv, 4=-vvvv
+
+# Command Module
+ansible.builtin.command:
+    cmd:                         # String; Command to execute
+    argv:                        # List of strings; Command and arguments as separate list items
+    chdir:                       # Path; Change working directory before execution
+    creates:                     # Path; Skip execution if the specified file or glob pattern already exists
+    removes:                     # Path; Execute only if the specified file or glob pattern exists
+    expand_argument_vars: true   # Boolean; Default: true; Expand variables such as $HOME
+    stdin:                       # String; Provide input to the command through standard input
+    stdin_add_newline: true      # Boolean; Default: true; Append newline to stdin
+    strip_empty_ends: true       # Boolean; Default: true; Remove empty lines from stdout/stderr endings
+
+# Shell Module
+ansible.builtin.shell:
+    cmd:                          # String; Command to execute
+    chdir:                        # Path; Change working directory before executing the command
+    creates:                      # Path; Skip execution if the specified file already exists
+    executable:                   # Path; Absolute path of the shell executable, e.g. /bin/bash
+    removes:                      # Path; Execute only if the specified file exists
+    stdin:                        # String; Provide input to the command through standard input
+    stdin_add_newline: true       # Boolean; Default: true; Append a newline to stdin
+
+# Script Module
+ansible.builtin.script:
+    cmd:                            # String; local script path followed by optional arguments
+    chdir:                          # String; remote directory to enter before execution
+    creates:                        # String; skip execution if this remote file already exists
+    removes:                        # String; skip execution if this remote file does not exist
+    executable:                     # String; executable used to run the script remotely
+
+# DNF Module
+ansible.builtin.dnf:
+    name:                        # String / List; Package name, package version, RPM URL, local RPM path or package group
+    state: present               # String; Default: present (effective); absent, present, installed, removed, latest
+    autoremove: false            # Boolean; Default: false; Remove unused dependency packages
+    allow_downgrade: false       # Boolean; Default: false; Allow package version downgrade
+    allowerasing: false          # Boolean; Default: false; Allow removing installed packages to resolve dependencies
+    best:                        # Boolean; Default: OS-defined; Install highest available version or fail
+    bugfix: false                # Boolean; Default: false; Install only bugfix updates when state=latest
+    cacheonly: false             # Boolean; Default: false; Use cached repository metadata only
+    conf_file:                   # String; Path to alternative DNF configuration file
+    disable_excludes:            # String; Disable excludes: all, main or repository ID
+    disable_gpg_check: false     # Boolean; Default: false; Disable GPG signature verification
+    disable_plugin: []           # List; Plugins to disable during the transaction
+    disablerepo: []              # List; Repositories to disable during the transaction
+    download_dir:                # String; Directory to store downloaded packages
+    download_only: false         # Boolean; Default: false; Download packages without installing
+    enable_plugin: []            # List; Plugins to enable during the transaction
+    enablerepo: []               # List; Repositories to enable during the transaction
+    exclude: []                  # List / String; Packages to exclude from installation or update
+    install_weak_deps: true      # Boolean; Default: true; Install weak dependencies
+    installroot: "/"              # String; Default: /; Alternative package installation root
+    list:                        # String; List packages (primarily for ad-hoc usage)
+    lock_timeout: 30             # Integer; Default: 30; Maximum time to wait for DNF lock
+    nobest:                      # Boolean; Default: OS-defined; Opposite of best (backward compatibility)
+    releasever:                  # String; Alternative OS release version for package installation
+    security: false              # Boolean; Default: false; Install only security updates when state=latest
+    skip_broken: false            # Boolean; Default: false; Skip unavailable packages or packages with broken dependencies
+    sslverify: true              # Boolean; Default: true; Verify repository server SSL certificates
+    update_cache: false          # Boolean; Default: false; Refresh repository metadata
+    update_only: false           # Boolean; Default: false; Update installed packages without installing new ones
+    use_backend: auto            # String; Default: auto; Backend: auto, dnf, dnf4, dnf5, yum, yum4
+    validate_certs: true         # Boolean; Default: true; Validate SSL certificates when downloading RPMs from HTTPS URLs
+
+# Service Module
+ansible.builtin.service:
+    name:                         # String / Required; Name of the service
+    state:                        # String; Desired state: started, stopped, restarted, reloaded
+    enabled:                      # Boolean; Whether the service should start automatically at boot
+    arguments:                    # String; Additional command-line arguments (alias: args)
+    pattern:                      # String; Process substring used to identify a running service
+    runlevel: "default"            # String; Default: default; Runlevel for OpenRC services
+    sleep:                        # Integer; Seconds to wait between stopping and starting during restart
+    use: "auto"                    # String; Default: auto; Force a specific service manager module
+
+# File Module
+ansible.builtin.file:
+    path:                         # Path / Required; Path of the file or directory
+    state:                        # String; Desired state: absent, directory, file, hard, link, touch
+    owner:                        # String; User who should own the file or directory
+    group:                        # String; Group that should own the file or directory
+    mode:                         # Any; File permissions, e.g. '0644', '0755' or symbolic mode
+    attributes:                   # String; Filesystem attributes managed using chattr
+    follow: true                  # Boolean; Default: true; Follow symbolic links
+    force: false                  # Boolean; Default: false; Force symbolic link creation
+    recurse: false                # Boolean; Default: false; Apply attributes recursively to directory contents
+    src:                          # Path; Source path for creating hard or symbolic links
+    access_time:                  # String; Set file access time: preserve, now or specified time
+    access_time_format: "%Y%m%d%H%M.%S"  # String; Default: %Y%m%d%H%M.%S; Format for access_time
+    modification_time:            # String; Set modification time: preserve, now or specified time
+    modification_time_format: "%Y%m%d%H%M.%S"  # String; Default: %Y%m%d%H%M.%S; Format for modification_time
+    selevel:                      # String; SELinux level (MLS/MCS) of the file
+    serole:                       # String; SELinux role of the file
+    setype:                      # String; SELinux type of the file
+    seuser:                       # String; SELinux user of the file
+    unsafe_writes: false          # Boolean; Default: false; Allow non-atomic writes if atomic operations fail
+
+# Copy Module
+ansible.builtin.copy:
+    src:                          # Path; Source file or directory to copy
+    dest:                         # Path / Required; Destination path on the managed host
+    content:                      # String; Specify file content directly instead of using src
+    backup: false                 # Boolean; Default: false; Create a timestamped backup before replacing a file
+    checksum:                     # String; SHA1 checksum used to validate the transferred file
+    decrypt: true                 # Boolean; Default: true; Automatically decrypt Ansible Vault source files
+    force: true                   # Boolean; Default: true; Replace destination when source and destination contents differ
+    owner:                        # String; User who should own the destination file
+    group:                        # String; Group that should own the destination file
+    mode:                         # Any; Destination permissions, e.g. '0644', '0755' or symbolic mode
+    directory_mode:               # Any; Permissions for newly created directories during recursive copy
+    attributes:                   # String; Filesystem attributes managed using chattr
+    follow: false                 # Boolean; Default: false; Follow symbolic links at the destination
+    local_follow:                 # Boolean; Follow symbolic links in the source directory
+    remote_src: false             # Boolean; Default: false; Whether the source file is on the managed host
+    selevel:                      # String; SELinux level of the destination
+    serole:                       # String; SELinux role of the destination
+    setype:                       # String; SELinux type of the destination
+    seuser:                       # String; SELinux user of the destination
+    unsafe_writes: false          # Boolean; Default: false; Allow fallback to unsafe writes if atomic writes fail
+    validate:                     # String; Validation command to run before placing the updated file
+
+# Fetch Module
+ansible.builtin.fetch:
+    src:                          # String / Required; File path on the managed host
+    dest:                         # String / Required; Local directory on the control node to store the fetched file
+    fail_on_missing: true         # Boolean; Default: true; Fail if the remote file cannot be read
+    flat: false                   # Boolean; Default: false; Store using only the source filename instead of hostname/path structure
+    validate_checksum: true       # Boolean; Default: true; Verify source and destination checksums after transfer
+
+# Template Module
+ansible.builtin.template:
+    src:                          # Path / Required; Source Jinja2 template on the control node
+    dest:                         # Path / Required; Destination path on the managed host
+    backup: false                 # Boolean; Default: false; Create a timestamped backup before replacing
+    force: true                   # Boolean; Default: true; Replace destination when contents differ
+    owner:                        # String; User who should own the destination file
+    group:                        # String; Group that should own the destination file
+    mode:                         # Any; File permissions, e.g. '0644' or '0755'
+    attributes:                   # String; Filesystem attributes managed using chattr
+    follow: false                 # Boolean; Default: false; Follow symbolic links at the destination
+    lstrip_blocks: false          # Boolean; Default: false; Remove leading spaces and tabs before Jinja blocks
+    trim_blocks: true             # Boolean; Default: true; Remove the first newline after a Jinja block
+    block_start_string: "{%"      # String; Default: {%; Jinja block opening delimiter
+    block_end_string: "%}"        # String; Default: %}; Jinja block closing delimiter
+    variable_start_string: "{{"   # String; Default: {{; Jinja variable opening delimiter
+    variable_end_string: "}}"     # String; Default: }}; Jinja variable closing delimiter
+    comment_start_string:         # String; Jinja comment opening delimiter
+    comment_end_string:           # String; Jinja comment closing delimiter
+    newline_sequence: "\n"        # String; Default: \n; Newline format: \n, \r or \r\n
+    output_encoding: "utf-8"      # String; Default: utf-8; Encoding of the generated output file
+    validate:                     # String; Command to validate the temporary file before replacing destination; use %s
+    selevel:                      # String; SELinux level of the destination
+    serole:                       # String; SELinux role of the destination
+    setype:                       # String; SELinux type of the destination
+    seuser:                       # String; SELinux user of the destination
+    unsafe_writes: false          # Boolean; Default: false; Allow fallback to unsafe writes if atomic writes fail
+
+# Stat Module
+ansible.builtin.stat:
+    path:                         # Path / Required; File or directory path to inspect
+    checksum_algorithm: "sha1"    # String; Default: sha1; Checksum algorithm: md5, sha1, sha224, sha256, sha384, sha512
+    follow: false                 # Boolean; Default: false; Follow symbolic links
+    get_attributes: true          # Boolean; Default: true; Retrieve filesystem attributes using lsattr
+    get_checksum: true            # Boolean; Default: true; Calculate and return file checksum
+    get_mime: true                # Boolean; Default: true; Retrieve file MIME type and character encoding
+    get_selinux_context: false    # Boolean; Default: false; Retrieve SELinux context (Ansible 2.20+)
+
+# lineinfile module
+ansible.builtin.lineinfile:
+    path:                         # Path / Required; File to modify
+    line:                         # String; Line to insert or replace (required when state=present)
+    regexp:                       # String; Regular expression used to find the line to replace or remove
+    search_string:                # String; Literal string used to find the line (mutually exclusive with regexp and backrefs)
+    state: present                 # String; Default: present; Ensure line exists (present) or is removed (absent)
+    backrefs: false                # Boolean; Default: false; Enable regex backreferences when replacing a matching line
+    backup: false                  # Boolean; Default: false; Create a timestamped backup before modifying
+    create: false                  # Boolean; Default: false; Create the file if it does not exist
+    insertafter:                   # String; Insert line after a matching pattern or EOF
+    insertbefore:                  # String; Insert line before a matching pattern or BOF
+    firstmatch: false              # Boolean; Default: false; Use the first matching line for insertion
+    owner:                         # String; User who should own the file
+    group:                         # String; Group that should own the file
+    mode:                          # Any; File permissions, e.g. '0644' or '0755'
+    attributes:                    # String; Filesystem attributes managed using chattr
+    encoding: "utf-8"              # String; Default: utf-8; Character encoding of the target file
+    validate:                      # String; Validate the modified temporary file before saving; use %s
+    selevel:                       # String; SELinux level of the file
+    serole:                        # String; SELinux role of the file
+    setype:                       # String; SELinux type of the file
+    seuser:                        # String; SELinux user of the file
+    unsafe_writes: false           # Boolean; Default: false; Allow fallback to unsafe writes if atomic writes fail
+
+# blockinfile Module
+ansible.builtin.blockinfile:
+    path:                         # Path / Required; File to modify
+    block:                        # String; Multi-line text to insert or update (alias: content)
+    state: present                # String; Default: present; Ensure block exists (present) or remove it (absent)
+    marker: "# {mark} ANSIBLE MANAGED BLOCK"  # String; Default marker template
+    marker_begin: "BEGIN"         # String; Default: BEGIN; Opening marker text
+    marker_end: "END"             # String; Default: END; Closing marker text
+    backup: false                 # Boolean; Default: false; Create a timestamped backup
+    create: false                 # Boolean; Default: false; Create file if it does not exist
+    insertafter:                  # String; Insert after a matching regex or EOF
+    insertbefore:                 # String; Insert before a matching regex or BOF
+    owner:                        # String; Set file owner
+    group:                        # String; Set file group
+    mode:                         # Any; Set file permissions
+    attributes:                   # String; Set filesystem attributes
+    selevel:                      # String; SELinux level
+    serole:                       # String; SELinux role
+    setype:                       # String; SELinux type
+    seuser:                       # String; SELinux user
+    unsafe_writes: false          # Boolean; Default: false; Allow unsafe write fallback
+    validate:                     # String; Validate temporary file before replacing original
+    append_newline: false         # Boolean; Default: false; Append a blank line after block (Ansible 2.16+)
+    prepend_newline: false        # Boolean; Default: false; Add a blank line before block (Ansible 2.16+)
+    encoding: "utf-8"             # String; Default: utf-8; Target file encoding (Ansible 2.20+)
+
+# Replace Module
+ansible.builtin.replace:
+    path:                         # Path / Required; File to modify
+    regexp:                       # String / Required; Regular expression to search for
+    replace: ""                   # String; Default: empty; Replacement text (empty removes matches)
+    after:                        # String; Restrict replacement to content after a matching pattern
+    before:                       # String; Restrict replacement to content before a matching pattern
+    backup: false                 # Boolean; Default: false; Create a timestamped backup
+    encoding: "utf-8"             # String; Default: utf-8; File character encoding
+    owner:                        # String; Set file owner
+    group:                        # String; Set file group
+    mode:                         # Any; Set file permissions
+    attributes:                   # String; Set filesystem attributes
+    selevel:                      # String; SELinux level
+    serole:                       # String; SELinux role
+    setype:                       # String; SELinux type
+    seuser:                       # String; SELinux user
+    unsafe_writes: false          # Boolean; Default: false; Allow unsafe write fallback
+    validate:                     # String; Validate temporary file before replacing original
+
+# User Module
+ansible.builtin.user:
+    name:                         # String / Required; Name of the user account
+    state: present                # String; Default: present; Create/modify (present) or remove (absent)
+    comment:                      # String; User description (GECOS field)
+    uid:                          # Integer; Set user ID
+    group:                        # String; Set primary group
+    groups:                       # List; Set supplementary groups
+    append: false                 # Boolean; Default: false; Add groups without removing existing supplementary groups
+    home:                         # Path; Set home directory
+    create_home: true             # Boolean; Default: true; Create home directory
+    move_home: false              # Boolean; Default: false; Move existing home directory
+    shell:                        # Path; Set login shell
+    password:                     # String; Set encrypted password hash on Linux
+    password_lock:                # Boolean; Lock or unlock the user's password
+    update_password: always       # String; Default: always; always or on_create
+    expires:                      # Float; Set account expiration time in Unix epoch
+    remove: false                 # Boolean; Default: false; Remove associated directories when deleting user
+    force: false                  # Boolean; Default: false; Force user removal on supported platforms
+    system: false                 # Boolean; Default: false; Create a system account
+    generate_ssh_key: false       # Boolean; Default: false; Generate SSH key pair
+    ssh_key_bits:                 # Integer; Specify SSH key size
+    ssh_key_comment:               # String; SSH key comment
+    ssh_key_file:                 # Path; SSH key filename
+    ssh_key_passphrase:            # String; SSH private key passphrase
+    ssh_key_type: rsa              # String; Default: rsa; SSH key type
+    local: false                  # Boolean; Default: false; Use local account management commands
+    non_unique: false             # Boolean; Default: false; Allow non-unique UID
+    skeleton:                     # String; Skeleton directory for home creation
+    umask:                        # String; Set user's default file creation mask
+    authorization:                # String; Solaris/Illumos user authorization
+    profile:                      # String; Solaris/Illumos user profile
+    role:                         # String; Solaris/Illumos user role
+    seuser:                       # String; SELinux user mapping
+    login_class:                  # String; BSD login class
+    hidden:                       # Boolean; macOS; Hide user from login window
+
+# Group Module
+ansible.builtin.group:
+    name:                         # String / Required; Name of the group
+    state: present                # String; Default: present; Create (present) or remove (absent) group
+    gid:                          # Integer; Set group ID
+    system: false                 # Boolean; Default: false; Create a system group
+    local: false                  # Boolean; Default: false; Use local group management commands
+    non_unique: false             # Boolean; Default: false; Allow a non-unique GID
+    force: false                  # Boolean; Default: false; Force deletion even if group is a primary group (2.15+)
+    gid_min:                      # Integer; Set minimum GID for group creation (2.18+)
+    gid_max:                      # Integer; Set maximum GID for group creation (2.18+)
+
+# systemd_service Module
+ansible.builtin.systemd_service:
+    name:                         # String; Name of the systemd unit (e.g. httpd.service)
+    state:                        # String; Desired state: started, stopped, restarted, reloaded
+    enabled:                      # Boolean; Enable or disable unit at system boot
+    daemon_reload: false          # Boolean; Default: false; Reload systemd manager configuration
+    daemon_reexec: false          # Boolean; Default: false; Re-execute the systemd manager
+    masked:                       # Boolean; Mask or unmask the unit
+    force:                        # Boolean; Override existing symlinks
+    no_block: false               # Boolean; Default: false; Do not wait for operation to finish
+    scope: system                  # String; Default: system; Execution scope: system, user, global
+
+# firewalld Module
+ansible.posix.firewalld:
+    service:                      # String; Firewalld service to allow or remove (e.g. http, https, ssh)
+    port:                         # String; Port/protocol or port range (e.g. 8080/tcp)
+    protocol:                     # String; Protocol to allow or remove (e.g. ospf)
+    rich_rule:                    # String; Define an advanced firewalld rule
+    zone:                         # String; Firewall zone (e.g. public, internal, trusted)
+    source:                       # String; Source IP address or network
+    interface:                    # String; Network interface to assign to a zone
+    state:                        # String / Required; enabled, disabled, present, absent
+    permanent: false              # Boolean; Default: false; Apply changes to permanent configuration
+    immediate:                    # Boolean; Apply changes to runtime configuration
+    offline: false                # Boolean; Default: false; Apply permanent changes when firewalld is stopped
+    timeout: 0                    # Integer; Default: 0; Duration in seconds for non-permanent rules
+    masquerade:                   # Boolean; Enable or disable IP masquerading
+    forward:                      # Boolean; Enable or disable forwarding in a zone
+    icmp_block:                   # String; ICMP message type to block or remove
+    icmp_block_inversion:         # Boolean; Enable or disable ICMP block inversion
+    target:                       # String; Zone target: default, ACCEPT, DROP, REJECT
+    force:                        # Not listed in supplied documentation; omit
+    port_forward:                 # List; Configure port forwarding rules
+
+# SELiunx Module
+ansible.posix.selinux:
+    state:                        # String / Required; SELinux mode: enforcing, permissive, disabled
+    policy:                       # String; SELinux policy name (e.g. targeted); required unless state=disabled
+    configfile: /etc/selinux/config  # String; Default: /etc/selinux/config; SELinux configuration file path
+    update_kernel_param: false    # Boolean; Default: false; Update kernel boot parameters when enabling/disabling SELinux (ansible.posix 1.4.0+)
+
+# ACL Module
+ansible.posix.acl:
+    path:                         # Path / Required; File or directory path
+    state: query                  # String; Default: query; Manage ACL: present, absent, query
+    entity:                       # String; User or group to which ACL applies
+    etype:                        # String; Entity type: user, group, mask, other
+    permissions:                  # String; ACL permissions: r, w, x, X
+    default: false                # Boolean; Default: false; Set default ACL for newly created objects inside a directory
+    recursive: false              # Boolean; Default: false; Apply ACL recursively
+    follow: true                  # Boolean; Default: true; Follow symbolic links
+    recalculate_mask: default     # String; Default: default; Recalculate effective ACL mask: default, mask, no_mask
+    use_nfsv4_acls: false          # Boolean; Default: false; Use NFSv4 ACLs instead of POSIX ACLs
+    entry:                        # String; Deprecated; Complete ACL entry in etype:qualifier:permissions format
+
+# Cron Module
+ansible.builtin.cron:
+    name:                         # String / Required; Unique description of cron job or environment variable
+    job:                          # String / Required when state=present; Command to execute or environment variable value
+    state: present                # String; Default: present; Ensure entry exists (present) or remove (absent)
+    user:                         # String; User whose crontab should be modified (default: current user)
+    minute: "*"                   # String; Default: *; Minute (0-59)
+    hour: "*"                     # String; Default: *; Hour (0-23)
+    day: "*"                       # String; Default: *; Day of month (1-31)
+    month: "*"                     # String; Default: *; Month (1-12 or JAN-DEC)
+    weekday: "*"                   # String; Default: *; Day of week (0-6 or SUN-SAT)
+    special_time:                 # String; Special schedule: annually, daily, hourly, monthly, reboot, weekly, yearly
+    disabled: false                # Boolean; Default: false; Comment out the cron job
+    backup: false                  # Boolean; Default: false; Back up crontab before modification
+    cron_file:                     # Path; Manage a dedicated file under /etc/cron.d
+    env: false                     # Boolean; Default: false; Manage a crontab environment variable
+    insertafter:                   # String; Insert environment variable after another variable
+    insertbefore:                  # String; Insert environment variable before another variable
+
+# Assert Module
+ansible.builtin.assert:
+    that:                         # List / Required; Conditions or expressions that must evaluate to true
+    fail_msg:                     # String; Custom message displayed when an assertion fails (alias: msg)
+    success_msg:                  # String; Custom message displayed when all assertions succeed
+    quiet: false                  # Boolean; Default: false; Reduce verbose output
+
+# Reboot Module
+ansible.builtin.reboot:
+    boot_time_command:             # String; Command that identifies the last boot time
+    connect_timeout:               # Integer; Maximum seconds to wait for a successful connection
+    msg: "Reboot initiated by Ansible"  # String; Default message displayed before reboot
+    post_reboot_delay: 0           # Integer; Default 0; Seconds to wait after reboot command
+    pre_reboot_delay: 0            # Integer; Default 0; Seconds to wait before reboot
+    reboot_command:                # String; Custom command used to reboot the machine
+    reboot_timeout: 600            # Integer; Default 600; Maximum seconds to wait for reboot verification
+    search_paths:                  # List; Paths searched for the shutdown command
+    test_command: "whoami"         # String; Default whoami; Command used to verify the machine is ready
+
+# Package_facts Module
+ansible.builtin.package_facts:
+    manager:                      # List; Package manager: auto, rpm, apt, dnf, yum, zypper, etc.
+    strategy: first               # String; Default first; first or all
+
+# setup Module
+ansible.builtin.setup:
+    fact_path:                    # Path; Default /etc/ansible/facts.d; Directory containing custom facts
+    filter: []                    # List; Default []; Patterns used to filter returned facts
+    gather_subset:                # List; Default [all]; Fact categories to collect or exclude
+    gather_timeout: 10            # Integer; Default 10; Timeout in seconds for individual fact gathering
+
+# wait_for_connection
+ansible.builtin.wait_for_connection:
+    connect_timeout: 5             # Integer; Default 5; Maximum seconds to wait for each connection attempt
+    delay: 0                       # Integer; Default 0; Seconds to wait before starting checks
+    sleep: 1                       # Integer; Default 1; Seconds between connection checks
+    timeout: 600                   # Integer; Default 600; Maximum total seconds to wait
+
+# uri module
+ansible.builtin.uri:
+    url:                          # String / Required; HTTP or HTTPS URL
+    method: GET                   # String; Default GET; HTTP method (GET, POST, PUT, DELETE, PATCH, etc.)
+    body:                         # Any; Request body or data sent to the web service
+    body_format: raw               # String; Default raw; raw, json, form-urlencoded, form-multipart
+    headers: {}                   # Dictionary; Default {}; Custom HTTP headers
+    status_code: [200]             # List of integers; Default [200]; Accepted HTTP status codes
+    url_username:                  # String; Username for authentication
+    url_password:                  # String; Password for authentication
+    force_basic_auth: false        # Boolean; Default false; Send Basic authentication immediately
+    return_content: false          # Boolean; Default false; Return response body as content
+    follow_redirects: safe         # String; Default safe; Redirect handling
+    validate_certs: true           # Boolean; Default true; Validate SSL certificates
+    timeout: 30                    # Integer; Default 30; Socket timeout in seconds
+    use_proxy: true                # Boolean; Default true; Use configured proxy
+    use_netrc: true                 # Boolean; Default true; Use credentials from .netrc
+    force: false                   # Boolean; Default false; Do not use cached copy when true
+    src:                           # Path; File to upload to the web service
+    remote_src: false              # Boolean; Default false; Source file is on controller; true means managed host
+    dest:                          # Path; Download destination on managed host
+    creates:                       # Path; Skip request if this file already exists
+    removes:                       # Path; Skip request if this file does not exist
+    client_cert:                   # Path; Client certificate for SSL authentication
+    client_key:                    # Path; Client private key
+    ca_path:                       # Path; CA certificate for SSL validation
+    ciphers:                       # List; SSL/TLS ciphers
+    decompress: true                # Boolean; Default true; Decompress gzip responses
+    unredirected_headers: []        # List; Headers not forwarded during redirects
+    unix_socket:                   # Path; Unix domain socket
+    use_gssapi: false               # Boolean; Default false; Use GSSAPI/Kerberos authentication
+    http_agent: ansible-httpget     # String; Default ansible-httpget; HTTP User-Agent
+    attributes:                    # String; Filesystem attributes of downloaded file
+    owner:                         # String; Owner of downloaded file
+    group:                         # String; Group of downloaded file
+    mode:                          # Any; Permissions of downloaded file
+    unsafe_writes: false            # Boolean; Default false; Allow unsafe file writes as fallback
+    selevel:                       # String; SELinux level
+    serole:                        # String; SELinux role
+    setype:                        # String; SELinux type
+    seuser:                        # String; SELinux user
+
+# get_url module
+ansible.builtin.get_url:
+    url:                          # String / Required; URL of the file to download
+    dest:                         # Path / Required; Absolute destination path on managed host
+    checksum:                     # String; Verify downloaded file integrity (e.g. sha256:checksum)
+    backup: false                 # Boolean; Default false; Create timestamped backup
+    force: false                  # Boolean; Default false; Download even if destination exists
+    force_basic_auth: false       # Boolean; Default false; Send Basic authentication immediately
+    url_username:                 # String; Username for HTTP Basic authentication
+    url_password:                 # String; Password for HTTP Basic authentication
+    headers:                      # Dictionary; Custom HTTP headers
+    timeout: 10                   # Integer; Default 10; URL request timeout in seconds
+    validate_certs: true          # Boolean; Default true; Validate SSL certificates
+    use_proxy: true               # Boolean; Default true; Use configured proxy
+    use_gssapi: false             # Boolean; Default false; Use GSSAPI/Kerberos authentication
+    use_netrc: true               # Boolean; Default true; Use credentials from .netrc
+    client_cert:                  # Path; Client certificate for SSL authentication
+    client_key:                   # Path; Client private key
+    ciphers:                      # List; SSL/TLS ciphers to use
+    decompress: true               # Boolean; Default true; Decompress gzip responses
+    #dest:                         # Path; Destination file or directory
+    tmp_dest:                     # Path; Temporary download location
+    owner:                         # String; Owner of downloaded file
+    group:                         # String; Group ownership of downloaded file
+    mode:                          # Any; File permissions
+    attributes:                    # String; Filesystem attributes
+    unredirected_headers: []       # List; Headers not forwarded during redirects
+    unsafe_writes: false           # Boolean; Default false; Allow unsafe write fallback
+    selevel:                       # String; SELinux level
+    serole:                        # String; SELinux role
+    setype:                        # String; SELinux type
+    seuser:                        # String; SELinux user
+
+# wait_for module
+ansible.builtin.wait_for:
+    host: 127.0.0.1               # String; Default 127.0.0.1; Hostname or IP to check
+    port:                         # Integer; Port number to monitor
+    path:                         # Path; File path to check
+    state: started                # String; Default started; started, stopped, drained, present, absent
+    timeout: 300                  # Integer; Default 300; Maximum seconds to wait
+    delay: 0                      # Integer; Default 0; Seconds before starting checks
+    sleep: 1                      # Integer; Default 1; Seconds between checks
+    connect_timeout: 5            # Integer; Default 5; Timeout for each connection attempt
+    search_regex:                 # String; Regex pattern to find in a file or socket
+    exclude_hosts:                # List; Hosts to ignore when checking drained connections
+    active_connection_states:     # List; TCP states considered active connections
+    msg:                          # String; Custom error message when condition is not met      # Integer; Default 600; Maximum total seconds to wait
+
+# find module
+ansible.builtin.find:
+    paths:                          # List / Required; directories to search
+    patterns: []                    # List; filename patterns to match
+    excludes:                       # List; filenames or patterns to exclude
+    age:                            # String; file age (e.g. 2d, 1w, -1h)
+    age_stamp: mtime                # String; age property: atime, ctime, mtime
+    size:                           # String; file size (e.g. 10m, 1k, -1m)
+    file_type: file                 # String; any, directory, file, link
+    recurse: false                  # Boolean; search subdirectories recursively
+    depth:                          # Integer; maximum directory depth
+    hidden: false                   # Boolean; include hidden files
+    follow: false                   # Boolean; follow symbolic links
+    use_regex: false                # Boolean; use regular expressions for patterns
+    contains:                       # String; match content inside files
+    read_whole_file: false          # Boolean; read entire file for content matching
+    get_checksum: false             # Boolean; return file checksum
+    mode:                           # Any; match file permissions (added in 2.16)
+    exact_mode: true                # Boolean; exact permission matching (added in 2.16)
+    limit:                          # Integer; maximum number of matches (added in 2.18)
+    checksum_algorithm: sha1        # String; checksum algorithm (added in 2.19)
+    encoding:                       # String; file encoding for content search (added in 2.17)
+
+# service_facts module
+ansible.builtin.service_facts:
+
